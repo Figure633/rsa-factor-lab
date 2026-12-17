@@ -4,6 +4,72 @@
 function createClassroom({$, esc, api, post, switchPage, openSource, archive = null}) {
   const examples = {fermat:'203', trial:'203', rho:'8051', pminus1:'299', pplus1:'299',
     ecm:'10403', qs:'24961', adaptive:'1000036000099', round_robin:'8051'};
+  // These tiny examples illustrate the idea, independently of the selected input.
+  const guides = {
+    fermat: {
+      title:'把一个数看成两个正方形的面积差',
+      goal:'分解就是把一个数写成两个大于 1 的整数相乘。平方差法先找一个大正方形，再试着挖掉一个小正方形。',
+      steps:['从能装下目标格数的最小正方形开始。','用总格数减去目标格数。多出的格子如果拼不成正方形，就把大正方形的边长加 1。','如果恰好拼成正方形，把两条边长相减、相加，就得到两个乘数。检查它们都大于 1。'],
+      math:'25 − 4 = 21\n(5 − 2) × (5 + 2) = 21',
+      note:'5 行 5 列有 25 格。去掉 2 行 2 列，还剩 21 格。把剩下的两块拼起来，正好是 3 行 7 列。'
+    },
+    trial: {
+      title:'从小到大，找能刚好分完的组数',
+      goal:'如果一堆物品能平均分成几组，一件都不剩，那么组数和每组的数量就是一对因子。',
+      steps:['先试能否平均分成两组。如果不能，后面只需要试奇数。','从 3 开始，每次增加 2。只要除完还有余数，就继续。','余数是 0 时，用组数乘每组的数量验算。成对的因子中至少有一个不超过原数的平方根。'],
+      math:'35 ÷ 3 = 11 余 2\n35 ÷ 5 = 7',
+      note:'分成 3 组还多 2 个，分成 5 组刚好每组 7 个。所以 35 = 5 × 7。'
+    },
+    rho: {
+      title:'利用相同的余数找出公因子',
+      goal:'两个数除以同一个数时，如果余数相同，做减法就能把余数消掉。我们利用这条规律寻找隐藏的因子。',
+      steps:['按固定规则产生一串数，选出其中两个做减法，也可以把几组差相乘再检查。','找出能同时整除差值和原数的最大正整数，叫作最大公约数，记作 gcd。','得到 1 就继续。得到原数就回查或重试。得到两者之间的数，就找到了因子。'],
+      math:'17 − 7 = 10\ngcd(10, 15) = 5',
+      note:'17 和 7 除以 5 都余 2。相减得到 10，10 和 15 都能被 5 整除，即使事先不知道 5，也能用最大公约数找出它。'
+    },
+    pminus1: {
+      title:'利用幂的余数回到 1 的时刻',
+      goal:'把同一个数连续相乘，每次只看余数。对某个隐藏的素因子 p，余数可能回到 1。',
+      steps:['依次用小素数的幂来扩大指数，希望它包含 p − 1 所需的因子。','当余数回到 1，减去 1 就得到 p 的倍数。','用它与原数求最大公约数。结果大于 1 且小于原数才有用，否则继续或换底数。'],
+      math:'2⁴ − 1 = 15\ngcd(15, 35) = 5',
+      note:'2 的四次方是 16，除以 5 余 1。减 1 后，15 和 35 的最大公约数就是 5。'
+    },
+    pplus1: {
+      title:'用递推数列寻找回到 2 的位置',
+      goal:'递推就是用前面的数算出下一个数。这里用一类叫 Lucas 的数列，检查数列里的值是否留下了因子的线索。',
+      steps:['选择初始参数，按规则更新数列。在适当条件下，序号是隐藏素因子 p 加 1 的倍数时，数列值除以 p 余 2。','把当前值减去 2，再和原数求最大公约数。','如果得到的数介于 1 和原数之间，就拿它验算。否则继续或换参数。'],
+      math:'2，3，7，18，47\ngcd(47 − 2, 21) = 3',
+      note:'从 2 和 3 出发，每次用后一个数乘 3 再减前一个数。47 减去 2 得到 45，45 和 21 的最大公约数是 3。'
+    },
+    ecm: {
+      title:'从一次做不下去的除法中找到因子',
+      goal:'在椭圆曲线上组合两个点时，有时需要做一种只看余数的除法。分母与原数有公共因子时，这一步就可能做不下去。',
+      steps:['选一条曲线和一个起点，按规则反复组合点。','需要做除法时，检查分母和原数的最大公约数。','结果为 1 就可以继续。若它在 1 和原数之间，就找到了因子。如果是原数本身，就需要重试。'],
+      math:'gcd(6, 15) = 3\n15 = 3 × 5',
+      note:'只看除以 15 的余数，6 乘任何整数都不可能余 1，因为 6 和 15 都是 3 的倍数。这个障碍反而指出了因子 3。'
+    },
+    qs: {
+      title:'把分散的数配成一个完全平方数',
+      goal:'一个整数的平方，分解成素数后，每种素数都会成对出现。二次筛利用这个特点，把几条线索拼在一起。',
+      steps:['收集一些能用小素数分解的差值，记录每种素数出现了奇数次还是偶数次。','挑出一组差值，让乘积里每种素数都出现偶数次，这样乘积就能开出整数平方根。','由此得到两个平方除以原数余数相同的关系。用两数的和或差找公因子，只得到 1 或原数就换一组。'],
+      math:'12 × 3 = 36\n2² × 3² = 6²',
+      note:'12 里面有两个 2 和一个 3。再乘一个 3，两种素数都配成了对。动画里标出的奇偶性就是为了找这样的组合。'
+    },
+    adaptive: {
+      title:'按整数的大小分配尝试机会',
+      goal:'不同方法擅长处理不同结构。调度器决定先尝试哪一种方法，以及每种方法可以用多少时间和运算次数。',
+      steps:['先看整数写成二进制需要多少位，据此确定各方法的预算比例。','按顺序尝试，保留每一轮的状态与开销，没找到就把剩余预算交给后面的方法。','找到因子就验算。总预算用完就停止，不能因此断定原数是素数。'],
+      math:'同一份总预算\n不同的分配比例',
+      note:'就像把一节课分给几种解法。某种方法先试一小段时间，没得到答案就留出时间试别的方法。'
+    },
+    round_robin: {
+      title:'给七种方法相同的预算比例',
+      goal:'轮转调度按固定顺序尝试各种方法。把它和自适应调度放在一起，可以观察预算分配方式的影响。',
+      steps:['先确定总时长和允许的算术调用次数。','七种方法按相同权重依次尝试。看完当前方法的停止原因，再转到下一种。','一旦找到有效因子就停止。全部尝试未命中时，保留每轮记录。'],
+      math:'7 种方法\n每种权重为 1/7',
+      note:'权重相同不代表实际用时相同。某种方法提前找到答案，后面的方法就不必运行。'
+    }
+  };
   let lesson, cursor = 0, playing = false, busy = false, pair = [], active = false;
   const frames = () => lesson?.frames || [];
   const surface = $('scene').getContext('2d');
@@ -60,12 +126,36 @@ function createClassroom({$, esc, api, post, switchPage, openSource, archive = n
   function tab(compare) {
     stop();
     if(compare) cinema(false);
-    else if(lesson) paint(1);
+    else if(lesson && $('method-guide').hidden) paint(1);
     $('walk').setAttribute('aria-pressed', String(!compare));
     $('compare').setAttribute('aria-pressed', String(compare));
     $('walk-panel').hidden = compare;
     $('compare-panel').hidden = !compare;
   }
+  function showGuide(open) {
+    if (!lesson) return;
+    stop();
+    cinema(false);
+    $('method-guide').hidden = !open;
+    $('replay-panel').hidden = $('source').hidden = $('review-guide').hidden = open;
+    if (open) {
+      const intro = guides[lesson.algorithm];
+      $('guide-method').textContent = '算法思路　/　' + $('method').selectedOptions[0].textContent;
+      $('guide-title').textContent = intro.title;
+      $('guide-goal').textContent = intro.goal;
+      $('guide-steps').innerHTML = intro.steps.map(t => '<li>'+esc(t)+'</li>').join('');
+      $('guide-math').textContent = intro.math;
+      $('guide-note').textContent = intro.note;
+      $('begin-steps').textContent = cursor ? '继续第 ' + (cursor+1) + ' 步 →' : '开始逐步演示 →';
+    } else {
+      show(cursor);
+      $('stage-title').setAttribute('tabindex', '-1');
+      $('stage-title').focus({preventScroll:true});
+    }
+    if (active) window.scrollTo(0,0);
+  }
+  $('begin-steps').onclick = () => showGuide(false);
+  $('review-guide').onclick = () => showGuide(true);
   async function load(id) {
     const data = archive ? archive[id].lesson : await api('/api/jobs/' + id + '/lesson');
     if (data.frames.some(frame=>frame.kind && !frame.visual))
@@ -81,9 +171,8 @@ function createClassroom({$, esc, api, post, switchPage, openSource, archive = n
     $('lesson-meta').textContent = (archive ? '已录制 · ' : '') + labels.join('　·　');
     $('blackboard').hidden = $('transport').hidden = false;
     $('seek').max = data.frames.length-1;
+    showGuide(true);
     tab(false);
-    show(0);
-    if (active) window.scrollTo(0,0);
   }
   function run() {
     const n = $('learn-n').value.trim(), alg = $('method').value;
@@ -250,6 +339,13 @@ function createClassroom({$, esc, api, post, switchPage, openSource, archive = n
       return project(false);
     }
     if ($('walk-panel').hidden || !lesson || e.target.matches('input,select,textarea')) return;
+    if (!$('method-guide').hidden) {
+      if (e.key==='ArrowRight' || (e.code==='Space' && !e.target.matches('button,summary,a'))) {
+        e.preventDefault();
+        showGuide(false);
+      }
+      return;
+    }
     if (e.key==='ArrowLeft') move(cursor-1);
     else if (e.key==='ArrowRight') move(cursor+1);
     else if (e.code==='KeyR') replay();
@@ -262,7 +358,7 @@ function createClassroom({$, esc, api, post, switchPage, openSource, archive = n
     if (!active) {
       stop(); cinema(false); if (document.body.classList.contains('projecting')) project(false);
     } else if (!lesson && !busy) run();
-    else if (lesson) paint(1);
+    else if (lesson && $('method-guide').hidden) paint(1);
   }};
 }
 

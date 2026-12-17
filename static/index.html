@@ -47,7 +47,26 @@
             <button type="button" id="use-example" class="button button-secondary">载入示例</button>
             <button class="button button-primary" id="learn-submit">运行推演 →</button>
           </form>
-          <div class="lesson-info"><span id="lesson-meta"></span><button id="source" class="text-button">查看原始记录 ↗</button></div>
+          <div class="lesson-info">
+            <span id="lesson-meta"></span>
+            <button id="review-guide" class="text-button" hidden>回看思路</button>
+            <button id="source" class="text-button" hidden>查看原始记录 ↗</button>
+          </div>
+          <section id="method-guide" hidden aria-labelledby="guide-title">
+            <div class="guide-main">
+              <div class="eyebrow" id="guide-method"></div>
+              <h2 id="guide-title"></h2>
+              <p id="guide-goal"></p>
+              <ol id="guide-steps"></ol>
+            </div>
+            <aside class="guide-example">
+              <strong>先看一个小例子</strong>
+              <div id="guide-math"></div>
+              <p id="guide-note"></p>
+              <button id="begin-steps" class="button button-primary">开始逐步演示 →</button>
+            </aside>
+          </section>
+          <div id="replay-panel" hidden>
           <div id="blackboard" hidden>
             <article class="explanation">
               <div class="step-head"><strong id="stage-count"></strong><span id="stage-name"></span></div>
@@ -77,12 +96,13 @@
           <div class="lesson-foot"><span>← → 单步　空格 播放或暂停　R 重播本步　·　按关键事件讲解，长循环会采样。步骤数与算术调用数不同。</span>
             <button class="text-button" id="save-lesson">导出推演 JSON ↓</button></div>
           <details class="ledger" id="ledger"><summary>最近走过的 50 步</summary><div id="past"></div></details>
+          </div>
         </div>
         <div id="compare-panel" hidden>
           <article class="pair-question">
             <div class="eyebrow">8 BIT　 /　 对照实验</div>
             <h2>同为 8 位，比较候选检查次数</h2>
-            <p>用 203 和 221 分别跑两种方法。固定种子、追踪方式和预算，比较同一种方法的检查次数。</p>
+            <p>用 203 和 221 分别跑两种方法。试除法从小到大找能整除的数，平方差法找两个正方形的面积差。固定种子和预算，观察每种方法换一个数要多试还是少试几次。</p>
             <button class="button button-primary" id="run-pair">运行四次实验 →</button>
           </article>
           <div id="pair-out" aria-live="polite"></div>

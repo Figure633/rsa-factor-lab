@@ -188,3 +188,21 @@ body.cinema #blackboard .explanation{padding:0;display:grid;grid-template-column
 }
 @media(prefers-reduced-motion:reduce){#lines .here{animation:none}}
 
+
+/* The introduction precedes the first frame and stays separate from the run. */
+#lesson-meta{flex:1;min-width:0}
+#method-guide{display:grid;grid-template-columns:1.45fr 1fr;background:white;border:1px solid #d8e5e1;border-radius:14px;overflow:hidden;color:var(--deep)}
+#method-guide>*{min-width:0;padding:clamp(22px,2.5vw,42px);overflow-wrap:anywhere}
+#method-guide h2{margin:12px 0;font-size:clamp(22px,2vw,32px);line-height:1.35}
+#method-guide p,#guide-steps{font-size:clamp(16px,1.25vw,21px);line-height:1.7}
+#guide-goal{margin:0 0 20px;color:#426067}
+#guide-steps{padding:0;list-style:none;margin:0;counter-reset:step}
+#guide-steps li{counter-increment:step;position:relative;padding-left:40px;margin-top:14px}
+#guide-steps li:before{content:counter(step);position:absolute;left:0;top:1px;width:28px;text-align:center;color:#09695e;background:#e3f4ee;font:bold 16px/28px var(--mono);border-radius:50%}
+.guide-example{background:#102f3c;color:#f7fcff;display:flex;flex-direction:column;align-items:flex-start}
+.guide-example strong{color:#b1d8dc;font-size:17px}
+#guide-math{margin:23px 0 14px;color:#83f2ce;font:bold clamp(21px,2vw,32px)/1.5 var(--mono);white-space:pre-line}
+#guide-note{margin:0 0 26px;color:#edf7fa}
+#begin-steps{margin-top:auto;color:#0c3440;background:#84f0ca;font-weight:700;font-size:17px}
+#begin-steps:hover{background:#b1ffe2}
+@media(max-width:860px){#method-guide{grid-template-columns:1fr}#method-guide>*{padding:20px}#guide-math{margin:10px 0}#begin-steps{width:100%}}
