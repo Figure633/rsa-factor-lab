@@ -1,0 +1,264 @@
+{
+  "findings": [
+    {
+      "severity": "high",
+      "type": "shared_prime",
+      "title": "不同模数存在公共非平凡因子",
+      "detail": "最大公约数提供了可直接验证的公共因子；这通常指向随机数或密钥生成故障。",
+      "moduli": [
+        "1022117",
+        "1030189"
+      ],
+      "evidence": {
+        "gcd": "1009",
+        "properly_factored_moduli": [
+          "1022117",
+          "1030189"
+        ],
+        "gcd_verified": true
+      },
+      "recommendation": "更换涉及的密钥并排查随机源；检查其他由相同设备生成的公开模数。"
+    },
+    {
+      "severity": "high",
+      "type": "close_factors",
+      "title": "Fermat 有界检测找到因子",
+      "detail": "从 ceil(sqrt(n)) 出发，在给定步数内构成平方差；容易程度取决于因子间距。",
+      "moduli": [
+        "1022117"
+      ],
+      "evidence": {
+        "increments": 0,
+        "iteration_limit": 4096,
+        "factor_gap": "4",
+        "factor": "1009",
+        "cofactor": "1013",
+        "product_verified": true
+      },
+      "recommendation": "此教学模数已被分解；真实部署应使用可信密码库重新生成符合应用规范的密钥。"
+    },
+    {
+      "severity": "high",
+      "type": "p_minus_1",
+      "title": "Pollard p−1 有界检测找到因子",
+      "detail": "阶段一的模幂与 GCD 找到真因子；这不等价于证明所有素因子的 p−1 均平滑。",
+      "moduli": [
+        "1022117"
+      ],
+      "evidence": {
+        "B1": 1000,
+        "base": 2,
+        "stage": 1,
+        "factor": "1009",
+        "cofactor": "1013",
+        "product_verified": true
+      },
+      "recommendation": "此教学模数已被分解；真实部署应使用可信密码库重新生成符合应用规范的密钥。"
+    },
+    {
+      "severity": "high",
+      "type": "p_plus_1",
+      "title": "Lucas p+1 有界检测找到因子",
+      "detail": "Lucas 序列阶段一与 GCD 找到真因子；是否成功还取决于 Lucas 参数。",
+      "moduli": [
+        "1022117"
+      ],
+      "evidence": {
+        "B1": 1000,
+        "lucas_P": 3,
+        "lucas_Q": 1,
+        "stage": 1,
+        "factor": "1009",
+        "cofactor": "1013",
+        "product_verified": true
+      },
+      "recommendation": "此教学模数已被分解；真实部署应使用可信密码库重新生成符合应用规范的密钥。"
+    },
+    {
+      "severity": "info",
+      "type": "smooth_structure",
+      "title": "已知因子的邻近整数平滑性",
+      "detail": "对已恢复因子 f，直接试除检查 f−1 与 f+1；只报告已验证的分解，不从攻击失败推断非平滑性。",
+      "moduli": [
+        "1022117"
+      ],
+      "evidence": {
+        "factor": "1009",
+        "B1": 1000,
+        "factor_minus_1": {
+          "smooth": true,
+          "factors": [
+            {
+              "prime": "2",
+              "exponent": 4
+            },
+            {
+              "prime": "3",
+              "exponent": 2
+            },
+            {
+              "prime": "7",
+              "exponent": 1
+            }
+          ],
+          "residual": "1"
+        },
+        "factor_plus_1": {
+          "smooth": true,
+          "factors": [
+            {
+              "prime": "2",
+              "exponent": 1
+            },
+            {
+              "prime": "5",
+              "exponent": 1
+            },
+            {
+              "prime": "101",
+              "exponent": 1
+            }
+          ],
+          "residual": "1"
+        }
+      },
+      "recommendation": "结合算法轨迹解释结构对性能的影响；该结果只适用于这一因子。"
+    },
+    {
+      "severity": "high",
+      "type": "close_factors",
+      "title": "Fermat 有界检测找到因子",
+      "detail": "从 ceil(sqrt(n)) 出发，在给定步数内构成平方差；容易程度取决于因子间距。",
+      "moduli": [
+        "1030189"
+      ],
+      "evidence": {
+        "increments": 0,
+        "iteration_limit": 4096,
+        "factor_gap": "12",
+        "factor": "1009",
+        "cofactor": "1021",
+        "product_verified": true
+      },
+      "recommendation": "此教学模数已被分解；真实部署应使用可信密码库重新生成符合应用规范的密钥。"
+    },
+    {
+      "severity": "high",
+      "type": "p_minus_1",
+      "title": "Pollard p−1 有界检测找到因子",
+      "detail": "阶段一的模幂与 GCD 找到真因子；这不等价于证明所有素因子的 p−1 均平滑。",
+      "moduli": [
+        "1030189"
+      ],
+      "evidence": {
+        "B1": 1000,
+        "base": 2,
+        "stage": 1,
+        "factor": "1009",
+        "cofactor": "1021",
+        "product_verified": true
+      },
+      "recommendation": "此教学模数已被分解；真实部署应使用可信密码库重新生成符合应用规范的密钥。"
+    },
+    {
+      "severity": "high",
+      "type": "p_plus_1",
+      "title": "Lucas p+1 有界检测找到因子",
+      "detail": "Lucas 序列阶段一与 GCD 找到真因子；是否成功还取决于 Lucas 参数。",
+      "moduli": [
+        "1030189"
+      ],
+      "evidence": {
+        "B1": 1000,
+        "lucas_P": 3,
+        "lucas_Q": 1,
+        "stage": 1,
+        "factor": "1009",
+        "cofactor": "1021",
+        "product_verified": true
+      },
+      "recommendation": "此教学模数已被分解；真实部署应使用可信密码库重新生成符合应用规范的密钥。"
+    },
+    {
+      "severity": "info",
+      "type": "smooth_structure",
+      "title": "已知因子的邻近整数平滑性",
+      "detail": "对已恢复因子 f，直接试除检查 f−1 与 f+1；只报告已验证的分解，不从攻击失败推断非平滑性。",
+      "moduli": [
+        "1030189"
+      ],
+      "evidence": {
+        "factor": "1009",
+        "B1": 1000,
+        "factor_minus_1": {
+          "smooth": true,
+          "factors": [
+            {
+              "prime": "2",
+              "exponent": 4
+            },
+            {
+              "prime": "3",
+              "exponent": 2
+            },
+            {
+              "prime": "7",
+              "exponent": 1
+            }
+          ],
+          "residual": "1"
+        },
+        "factor_plus_1": {
+          "smooth": true,
+          "factors": [
+            {
+              "prime": "2",
+              "exponent": 1
+            },
+            {
+              "prime": "5",
+              "exponent": 1
+            },
+            {
+              "prime": "101",
+              "exponent": 1
+            }
+          ],
+          "residual": "1"
+        }
+      },
+      "recommendation": "结合算法轨迹解释结构对性能的影响；该结果只适用于这一因子。"
+    }
+  ],
+  "summary": {
+    "moduli_count": 2,
+    "unique_moduli_count": 2,
+    "high": 7,
+    "medium": 0,
+    "info": 2,
+    "findings_count": 9,
+    "partial": false,
+    "completed_checks": [
+      "duplicate_moduli",
+      "pairwise_gcd",
+      "small_factor:1022117",
+      "fermat:1022117",
+      "p_minus_1:1022117",
+      "p_plus_1:1022117",
+      "wiener:1022117",
+      "smooth_structure:1022117",
+      "small_factor:1030189",
+      "fermat:1030189",
+      "p_minus_1:1030189",
+      "p_plus_1:1030189",
+      "wiener:1030189",
+      "smooth_structure:1030189"
+    ],
+    "checked_pairs": 1,
+    "B1": 1000,
+    "e": "65537",
+    "scope": "n≥4、上限 512 位的教学整数；试除上界 1000，Fermat 上限 4096 步，p±1 仅阶段一。",
+    "interpretation": "检测命中表示发现具体弱点；未命中仅表示本次有界检查未发现，不能证明 RSA 密钥安全。"
+  },
+  "elapsed_ms": 0.272
+}

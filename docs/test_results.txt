@@ -1,0 +1,68 @@
+test_each_algorithm_finds_a_factor (test_algorithms.AlgorithmTests.test_each_algorithm_finds_a_factor) ... ok
+test_ecm_addition_matches_known_curve (test_algorithms.AlgorithmTests.test_ecm_addition_matches_known_curve) ... ok
+test_ecm_recovers_factor_from_noninvertible_denominator (test_algorithms.AlgorithmTests.test_ecm_recovers_factor_from_noninvertible_denominator) ... ok
+test_every_algorithm_handles_even_composites (test_algorithms.AlgorithmTests.test_every_algorithm_handles_even_composites) ... ok
+test_fermat_and_qs_perfect_square (test_algorithms.AlgorithmTests.test_fermat_and_qs_perfect_square) ... ok
+test_floyd_and_brent_are_both_real_factorizations (test_algorithms.AlgorithmTests.test_floyd_and_brent_are_both_real_factorizations) ... ok
+test_lucas_ladder_against_direct_recurrence (test_algorithms.AlgorithmTests.test_lucas_ladder_against_direct_recurrence) ... ok
+test_qs_combines_several_relations_through_elimination (test_algorithms.AlgorithmTests.test_qs_combines_several_relations_through_elimination) ... ok
+test_qs_dependencies_are_actual_congruences (test_algorithms.AlgorithmTests.test_qs_dependencies_are_actual_congruences) ... ok
+test_seed_reproduces_algorithm_path (test_algorithms.AlgorithmTests.test_seed_reproduces_algorithm_path) ... ok
+test_tonelli_shanks_roots (test_algorithms.AlgorithmTests.test_tonelli_shanks_roots) ... ok
+test_arithmetic_and_exact_counts (test_algorithms.ArithmeticTests.test_arithmetic_and_exact_counts) ... ok
+test_inverse_failure_is_counted_and_traced (test_algorithms.ArithmeticTests.test_inverse_failure_is_counted_and_traced) ... ok
+test_operation_budget_is_exact (test_algorithms.ArithmeticTests.test_operation_budget_is_exact) ... ok
+test_trace_caps_do_not_change_counts_or_event_links (test_algorithms.ArithmeticTests.test_trace_caps_do_not_change_counts_or_event_links) ... ok
+test_wall_budget_and_cancellation_even_without_trace (test_algorithms.ArithmeticTests.test_wall_budget_and_cancellation_even_without_trace) ... ok
+test_known_primes_and_composites (test_algorithms.PrimeTests.test_known_primes_and_composites) ... ok
+test_profiles_have_exact_bits_and_reproducible_factors (test_algorithms.PrimeTests.test_profiles_have_exact_bits_and_reproducible_factors) ... ok
+test_smooth_profile_is_covered_by_default_stage1_bound (test_algorithms.PrimeTests.test_smooth_profile_is_covered_by_default_stage1_bound) ... ok
+test_censored_runs_remain_in_denominator (test_analysis.AnalysisTests.test_censored_runs_remain_in_denominator) ... ok
+test_fit_requires_three_distinct_widths (test_analysis.AnalysisTests.test_fit_requires_three_distinct_widths) ... ok
+test_invalid_timings_are_excluded (test_analysis.AnalysisTests.test_invalid_timings_are_excluded) ... ok
+test_metrics_fallback_and_separate_profiles (test_analysis.AnalysisTests.test_metrics_fallback_and_separate_profiles) ... ok
+test_no_success_has_no_median (test_analysis.AnalysisTests.test_no_success_has_no_median) ... ok
+test_overflow_is_json_safe (test_analysis.AnalysisTests.test_overflow_is_json_safe) ... ok
+test_power_law_slope (test_analysis.AnalysisTests.test_power_law_slope) ... ok
+test_distinct_shared_prime_is_exact (test_assessment.AssessmentTests.test_distinct_shared_prime_is_exact) ... ok
+test_duplicates_do_not_fabricate_shared_factor (test_assessment.AssessmentTests.test_duplicates_do_not_fabricate_shared_factor) ... ok
+test_every_reported_factor_divides_input (test_assessment.AssessmentTests.test_every_reported_factor_divides_input) ... ok
+test_input_limits (test_assessment.AssessmentTests.test_input_limits) ... ok
+test_lucas_binary_matches_recurrence (test_assessment.AssessmentTests.test_lucas_binary_matches_recurrence) ... ok
+test_prime_is_not_declared_secure_or_factored (test_assessment.AssessmentTests.test_prime_is_not_declared_secure_or_factored) ... ok
+test_square_does_not_use_distinct_prime_phi_formula (test_assessment.AssessmentTests.test_square_does_not_use_distinct_prime_phi_formula) ... ok
+test_total_budget_marks_partial (test_assessment.AssessmentTests.test_total_budget_marks_partial) ... ok
+test_wiener_recovers_verified_private_key (test_assessment.AssessmentTests.test_wiener_recovers_verified_private_key) ... ok
+test_external_tool_runner_capture_and_timeout (test_experiments.ExperimentTests.test_external_tool_runner_capture_and_timeout) ... ok
+test_metering_ablation_keeps_same_arithmetic_path (test_experiments.ExperimentTests.test_metering_ablation_keeps_same_arithmetic_path) ... ok
+test_animation_uses_exact_large_operands (test_lesson.LessonTests.test_animation_uses_exact_large_operands) ... ok
+test_brent_batch_and_backtrack (test_lesson.LessonTests.test_brent_batch_and_backtrack) ... ok
+test_brent_product_and_euclidean_proof (test_lesson.LessonTests.test_brent_product_and_euclidean_proof) ... ok
+test_event_retention (test_lesson.LessonTests.test_event_retention) ... ok
+test_fermat_reconstruction (test_lesson.LessonTests.test_fermat_reconstruction) ... ok
+test_large_integer_no_rounding (test_lesson.LessonTests.test_large_integer_no_rounding) ... ok
+test_motion_data_matches_events (test_lesson.LessonTests.test_motion_data_matches_events) ... ok
+test_paired_counts (test_lesson.LessonTests.test_paired_counts) ... ok
+test_prime_even_and_budget (test_lesson.LessonTests.test_prime_even_and_budget) ... ok
+test_qs_nontrivial_after_trivial (test_lesson.LessonTests.test_qs_nontrivial_after_trivial) ... ok
+test_sampled_gap (test_lesson.LessonTests.test_sampled_gap) ... ok
+test_seven_methods_and_schedules (test_lesson.LessonTests.test_seven_methods_and_schedules) ... ok
+test_bad_inputs (test_runner.RunnerTests.test_bad_inputs) ... ok
+test_batch_reuses_same_inputs (test_runner.RunnerTests.test_batch_reuses_same_inputs) ... ok
+test_cancellation_and_trace_off (test_runner.RunnerTests.test_cancellation_and_trace_off) ... ok
+test_last_batch_run_cancellation_is_propagated (test_runner.RunnerTests.test_last_batch_run_cancellation_is_propagated) ... ok
+test_prime_is_not_factored (test_runner.RunnerTests.test_prime_is_not_factored) ... ok
+test_scheduler_shared_budget (test_runner.RunnerTests.test_scheduler_shared_budget) ... ok
+test_validated_product_and_metrics (test_runner.RunnerTests.test_validated_product_and_metrics) ... ok
+test_info_generation_and_audit (test_server.ServiceTests.test_info_generation_and_audit) ... ok
+test_queued_cancel_is_immediate_and_persisted (test_server.ServiceTests.test_queued_cancel_is_immediate_and_persisted) ... ok
+test_round_trip_export_and_persistence (test_server.ServiceTests.test_round_trip_export_and_persistence) ... ok
+test_validation_and_static_paths (test_server.ServiceTests.test_validation_and_static_paths) ... 127.0.0.1 - - [15/Dec/2026 12:53:18] "POST /api/jobs HTTP/1.1" 400 -
+127.0.0.1 - - [15/Dec/2026 12:53:18] "POST /api/generate HTTP/1.1" 400 -
+127.0.0.1 - - [15/Dec/2026 12:53:18] "GET /../server.py HTTP/1.1" 404 -
+ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 1.630s
+
+OK

@@ -1,0 +1,4 @@
+# Preserve the exact bytes listed in MANIFEST.sha256 across platforms.
+* -text
+*.png binary
+*.mp4 binary

@@ -1,0 +1,1142 @@
+[
+  {
+    "n": "203",
+    "bits": 8,
+    "algorithm": "fermat",
+    "status": "factored",
+    "factors": [
+      "7",
+      "29"
+    ],
+    "factor_primality": [
+      true,
+      true
+    ],
+    "verified": true,
+    "elapsed_ms": 0.2563999987614807,
+    "arithmetic_ms": 0.0101,
+    "metrics": {
+      "operations": 24,
+      "counts": {
+        "mod": 1,
+        "isqrt": 5,
+        "sqr": 9,
+        "add": 4,
+        "sub": 5
+      },
+      "estimated_peak_bytes": 3,
+      "trace_overhead_ms": 0.0863
+    },
+    "trace": [
+      {
+        "op_id": 1,
+        "algorithm": "fermat",
+        "op": "mod",
+        "a_bits": 8,
+        "b_bits": 2,
+        "result_bits": 1,
+        "duration_ns": 800,
+        "elapsed_ms": 0.0707000011915341,
+        "a": "203",
+        "b": "2",
+        "result": "1",
+        "modulus": "2"
+      },
+      {
+        "op_id": 2,
+        "algorithm": "fermat",
+        "op": "isqrt",
+        "a_bits": 8,
+        "b_bits": 0,
+        "result_bits": 4,
+        "duration_ns": 2800,
+        "elapsed_ms": 0.0900000011915341,
+        "a": "203",
+        "b": "",
+        "result": "14"
+      },
+      {
+        "op_id": 3,
+        "algorithm": "fermat",
+        "op": "sqr",
+        "a_bits": 4,
+        "b_bits": 0,
+        "result_bits": 8,
+        "duration_ns": 600,
+        "elapsed_ms": 0.1142000011915341,
+        "a": "14",
+        "b": "",
+        "result": "196"
+      },
+      {
+        "op_id": 4,
+        "algorithm": "fermat",
+        "op": "add",
+        "a_bits": 4,
+        "b_bits": 1,
+        "result_bits": 4,
+        "duration_ns": 400,
+        "elapsed_ms": 0.1201000011915341,
+        "a": "14",
+        "b": "1",
+        "result": "15"
+      },
+      {
+        "op_id": 5,
+        "algorithm": "fermat",
+        "op": "sqr",
+        "a_bits": 4,
+        "b_bits": 0,
+        "result_bits": 8,
+        "duration_ns": 600,
+        "elapsed_ms": 0.1255000011915341,
+        "a": "15",
+        "b": "",
+        "result": "225"
+      },
+      {
+        "op_id": 6,
+        "algorithm": "fermat",
+        "op": "sub",
+        "a_bits": 8,
+        "b_bits": 8,
+        "result_bits": 5,
+        "duration_ns": 400,
+        "elapsed_ms": 0.12930000119153412,
+        "a": "225",
+        "b": "203",
+        "result": "22"
+      },
+      {
+        "op_id": 7,
+        "algorithm": "fermat",
+        "op": "isqrt",
+        "a_bits": 5,
+        "b_bits": 0,
+        "result_bits": 3,
+        "duration_ns": 600,
+        "elapsed_ms": 0.1330000011915341,
+        "a": "22",
+        "b": "",
+        "result": "4"
+      },
+      {
+        "op_id": 8,
+        "algorithm": "fermat",
+        "op": "sqr",
+        "a_bits": 3,
+        "b_bits": 0,
+        "result_bits": 5,
+        "duration_ns": 300,
+        "elapsed_ms": 0.1358000011915341,
+        "a": "4",
+        "b": "",
+        "result": "16"
+      },
+      {
+        "op_id": 9,
+        "algorithm": "fermat",
+        "op": "add",
+        "a_bits": 4,
+        "b_bits": 1,
+        "result_bits": 5,
+        "duration_ns": 400,
+        "elapsed_ms": 0.1539000011915341,
+        "a": "15",
+        "b": "1",
+        "result": "16"
+      },
+      {
+        "op_id": 10,
+        "algorithm": "fermat",
+        "op": "sqr",
+        "a_bits": 5,
+        "b_bits": 0,
+        "result_bits": 9,
+        "duration_ns": 200,
+        "elapsed_ms": 0.1576000011915341,
+        "a": "16",
+        "b": "",
+        "result": "256"
+      },
+      {
+        "op_id": 11,
+        "algorithm": "fermat",
+        "op": "sub",
+        "a_bits": 9,
+        "b_bits": 8,
+        "result_bits": 6,
+        "duration_ns": 200,
+        "elapsed_ms": 0.1612000011915341,
+        "a": "256",
+        "b": "203",
+        "result": "53"
+      },
+      {
+        "op_id": 12,
+        "algorithm": "fermat",
+        "op": "isqrt",
+        "a_bits": 6,
+        "b_bits": 0,
+        "result_bits": 3,
+        "duration_ns": 300,
+        "elapsed_ms": 0.1640000011915341,
+        "a": "53",
+        "b": "",
+        "result": "7"
+      },
+      {
+        "op_id": 13,
+        "algorithm": "fermat",
+        "op": "sqr",
+        "a_bits": 3,
+        "b_bits": 0,
+        "result_bits": 6,
+        "duration_ns": 200,
+        "elapsed_ms": 0.1667000011915341,
+        "a": "7",
+        "b": "",
+        "result": "49"
+      },
+      {
+        "op_id": 14,
+        "algorithm": "fermat",
+        "op": "add",
+        "a_bits": 5,
+        "b_bits": 1,
+        "result_bits": 5,
+        "duration_ns": 200,
+        "elapsed_ms": 0.1800000011915341,
+        "a": "16",
+        "b": "1",
+        "result": "17"
+      },
+      {
+        "op_id": 15,
+        "algorithm": "fermat",
+        "op": "sqr",
+        "a_bits": 5,
+        "b_bits": 0,
+        "result_bits": 9,
+        "duration_ns": 300,
+        "elapsed_ms": 0.1830000011915341,
+        "a": "17",
+        "b": "",
+        "result": "289"
+      },
+      {
+        "op_id": 16,
+        "algorithm": "fermat",
+        "op": "sub",
+        "a_bits": 9,
+        "b_bits": 8,
+        "result_bits": 7,
+        "duration_ns": 200,
+        "elapsed_ms": 0.1860000011915341,
+        "a": "289",
+        "b": "203",
+        "result": "86"
+      },
+      {
+        "op_id": 17,
+        "algorithm": "fermat",
+        "op": "isqrt",
+        "a_bits": 7,
+        "b_bits": 0,
+        "result_bits": 4,
+        "duration_ns": 200,
+        "elapsed_ms": 0.1889000011915341,
+        "a": "86",
+        "b": "",
+        "result": "9"
+      },
+      {
+        "op_id": 18,
+        "algorithm": "fermat",
+        "op": "sqr",
+        "a_bits": 4,
+        "b_bits": 0,
+        "result_bits": 7,
+        "duration_ns": 200,
+        "elapsed_ms": 0.1913000011915341,
+        "a": "9",
+        "b": "",
+        "result": "81"
+      },
+      {
+        "op_id": 19,
+        "algorithm": "fermat",
+        "op": "add",
+        "a_bits": 5,
+        "b_bits": 1,
+        "result_bits": 5,
+        "duration_ns": 200,
+        "elapsed_ms": 0.1992000011915341,
+        "a": "17",
+        "b": "1",
+        "result": "18"
+      },
+      {
+        "op_id": 20,
+        "algorithm": "fermat",
+        "op": "sqr",
+        "a_bits": 5,
+        "b_bits": 0,
+        "result_bits": 9,
+        "duration_ns": 200,
+        "elapsed_ms": 0.2019000011915341,
+        "a": "18",
+        "b": "",
+        "result": "324"
+      },
+      {
+        "op_id": 21,
+        "algorithm": "fermat",
+        "op": "sub",
+        "a_bits": 9,
+        "b_bits": 8,
+        "result_bits": 7,
+        "duration_ns": 200,
+        "elapsed_ms": 0.2058000011915341,
+        "a": "324",
+        "b": "203",
+        "result": "121"
+      },
+      {
+        "op_id": 22,
+        "algorithm": "fermat",
+        "op": "isqrt",
+        "a_bits": 7,
+        "b_bits": 0,
+        "result_bits": 4,
+        "duration_ns": 200,
+        "elapsed_ms": 0.2083000011915341,
+        "a": "121",
+        "b": "",
+        "result": "11"
+      },
+      {
+        "op_id": 23,
+        "algorithm": "fermat",
+        "op": "sqr",
+        "a_bits": 4,
+        "b_bits": 0,
+        "result_bits": 7,
+        "duration_ns": 200,
+        "elapsed_ms": 0.21050000119153411,
+        "a": "11",
+        "b": "",
+        "result": "121"
+      },
+      {
+        "op_id": 24,
+        "algorithm": "fermat",
+        "op": "sub",
+        "a_bits": 5,
+        "b_bits": 4,
+        "result_bits": 3,
+        "duration_ns": 200,
+        "elapsed_ms": 0.2161000011915341,
+        "a": "18",
+        "b": "11",
+        "result": "7"
+      }
+    ],
+    "events": [
+      {
+        "kind": "fermat_step",
+        "sequence": 1,
+        "op_id": 8,
+        "elapsed_ms": 0.1405000011915341,
+        "a": "15",
+        "b": "4",
+        "delta": "22",
+        "square": false,
+        "iteration": 0,
+        "algorithm": "fermat"
+      },
+      {
+        "kind": "fermat_step",
+        "sequence": 2,
+        "op_id": 13,
+        "elapsed_ms": 0.1708000011915341,
+        "a": "16",
+        "b": "7",
+        "delta": "53",
+        "square": false,
+        "iteration": 1,
+        "algorithm": "fermat"
+      },
+      {
+        "kind": "fermat_step",
+        "sequence": 3,
+        "op_id": 18,
+        "elapsed_ms": 0.1952000011915341,
+        "a": "17",
+        "b": "9",
+        "delta": "86",
+        "square": false,
+        "iteration": 2,
+        "algorithm": "fermat"
+      },
+      {
+        "kind": "fermat_step",
+        "sequence": 4,
+        "op_id": 23,
+        "elapsed_ms": 0.2126000011915341,
+        "a": "18",
+        "b": "11",
+        "delta": "121",
+        "square": true,
+        "iteration": 3,
+        "algorithm": "fermat"
+      },
+      {
+        "kind": "factor",
+        "sequence": 5,
+        "op_id": 24,
+        "elapsed_ms": 0.2204000011915341,
+        "factor": "7",
+        "cofactor": "29",
+        "algorithm": "fermat"
+      }
+    ],
+    "attempts": [
+      {
+        "algorithm": "fermat",
+        "status": "factored",
+        "elapsed_ms": 0.16819999655126594,
+        "operations": 24,
+        "time_budget": 2.9999831999994058,
+        "operation_budget": 50000,
+        "seed": 42,
+        "stop_reason": null,
+        "omitted_events": 0
+      }
+    ],
+    "trace_truncated": false,
+    "trace_dropped": 0,
+    "trace_mode": "sampled",
+    "seed": 42,
+    "backend": "python-int",
+    "params": {
+      "B1": 30,
+      "brent": true,
+      "curves": 12
+    },
+    "time_limit": 3,
+    "max_ops": 50000,
+    "notes": [
+      "运算数统计代理调用；模幂内部的乘法不拆分计数。",
+      "内存为运算数位宽估算，非进程峰值内存。",
+      "素性预检不计入代理运算，但计入墙钟时间。",
+      "分解输出为两个约数，可能仍为合数；素性字段使用 Miller–Rabin 检验。"
+    ]
+  },
+  {
+    "n": "221",
+    "bits": 8,
+    "algorithm": "fermat",
+    "status": "factored",
+    "factors": [
+      "13",
+      "17"
+    ],
+    "factor_primality": [
+      true,
+      true
+    ],
+    "verified": true,
+    "elapsed_ms": 0.08969999908003956,
+    "arithmetic_ms": 0.0027,
+    "metrics": {
+      "operations": 9,
+      "counts": {
+        "mod": 1,
+        "isqrt": 2,
+        "sqr": 3,
+        "add": 1,
+        "sub": 2
+      },
+      "estimated_peak_bytes": 3,
+      "trace_overhead_ms": 0.0245
+    },
+    "trace": [
+      {
+        "op_id": 1,
+        "algorithm": "fermat",
+        "op": "mod",
+        "a_bits": 8,
+        "b_bits": 2,
+        "result_bits": 1,
+        "duration_ns": 600,
+        "elapsed_ms": 0.033500001441594214,
+        "a": "221",
+        "b": "2",
+        "result": "1",
+        "modulus": "2"
+      },
+      {
+        "op_id": 2,
+        "algorithm": "fermat",
+        "op": "isqrt",
+        "a_bits": 8,
+        "b_bits": 0,
+        "result_bits": 4,
+        "duration_ns": 400,
+        "elapsed_ms": 0.04020000144159421,
+        "a": "221",
+        "b": "",
+        "result": "14"
+      },
+      {
+        "op_id": 3,
+        "algorithm": "fermat",
+        "op": "sqr",
+        "a_bits": 4,
+        "b_bits": 0,
+        "result_bits": 8,
+        "duration_ns": 300,
+        "elapsed_ms": 0.04420000144159421,
+        "a": "14",
+        "b": "",
+        "result": "196"
+      },
+      {
+        "op_id": 4,
+        "algorithm": "fermat",
+        "op": "add",
+        "a_bits": 4,
+        "b_bits": 1,
+        "result_bits": 4,
+        "duration_ns": 200,
+        "elapsed_ms": 0.04790000144159422,
+        "a": "14",
+        "b": "1",
+        "result": "15"
+      },
+      {
+        "op_id": 5,
+        "algorithm": "fermat",
+        "op": "sqr",
+        "a_bits": 4,
+        "b_bits": 0,
+        "result_bits": 8,
+        "duration_ns": 200,
+        "elapsed_ms": 0.05130000144159422,
+        "a": "15",
+        "b": "",
+        "result": "225"
+      },
+      {
+        "op_id": 6,
+        "algorithm": "fermat",
+        "op": "sub",
+        "a_bits": 8,
+        "b_bits": 8,
+        "result_bits": 3,
+        "duration_ns": 300,
+        "elapsed_ms": 0.05400000144159421,
+        "a": "225",
+        "b": "221",
+        "result": "4"
+      },
+      {
+        "op_id": 7,
+        "algorithm": "fermat",
+        "op": "isqrt",
+        "a_bits": 3,
+        "b_bits": 0,
+        "result_bits": 2,
+        "duration_ns": 300,
+        "elapsed_ms": 0.058500001441594215,
+        "a": "4",
+        "b": "",
+        "result": "2"
+      },
+      {
+        "op_id": 8,
+        "algorithm": "fermat",
+        "op": "sqr",
+        "a_bits": 2,
+        "b_bits": 0,
+        "result_bits": 3,
+        "duration_ns": 200,
+        "elapsed_ms": 0.060900001441594215,
+        "a": "2",
+        "b": "",
+        "result": "4"
+      },
+      {
+        "op_id": 9,
+        "algorithm": "fermat",
+        "op": "sub",
+        "a_bits": 4,
+        "b_bits": 2,
+        "result_bits": 4,
+        "duration_ns": 200,
+        "elapsed_ms": 0.06840000144159422,
+        "a": "15",
+        "b": "2",
+        "result": "13"
+      }
+    ],
+    "events": [
+      {
+        "kind": "fermat_step",
+        "sequence": 1,
+        "op_id": 8,
+        "elapsed_ms": 0.06330000144159421,
+        "a": "15",
+        "b": "2",
+        "delta": "4",
+        "square": true,
+        "iteration": 0,
+        "algorithm": "fermat"
+      },
+      {
+        "kind": "factor",
+        "sequence": 2,
+        "op_id": 9,
+        "elapsed_ms": 0.07240000144159421,
+        "factor": "13",
+        "cofactor": "17",
+        "algorithm": "fermat"
+      }
+    ],
+    "attempts": [
+      {
+        "algorithm": "fermat",
+        "status": "factored",
+        "elapsed_ms": 0.05120000059832819,
+        "operations": 9,
+        "time_budget": 2.999994499998138,
+        "operation_budget": 50000,
+        "seed": 42,
+        "stop_reason": null,
+        "omitted_events": 0
+      }
+    ],
+    "trace_truncated": false,
+    "trace_dropped": 0,
+    "trace_mode": "sampled",
+    "seed": 42,
+    "backend": "python-int",
+    "params": {
+      "B1": 30,
+      "brent": true,
+      "curves": 12
+    },
+    "time_limit": 3,
+    "max_ops": 50000,
+    "notes": [
+      "运算数统计代理调用；模幂内部的乘法不拆分计数。",
+      "内存为运算数位宽估算，非进程峰值内存。",
+      "素性预检不计入代理运算，但计入墙钟时间。",
+      "分解输出为两个约数，可能仍为合数；素性字段使用 Miller–Rabin 检验。"
+    ]
+  },
+  {
+    "n": "203",
+    "bits": 8,
+    "algorithm": "trial",
+    "status": "factored",
+    "factors": [
+      "7",
+      "29"
+    ],
+    "factor_primality": [
+      true,
+      true
+    ],
+    "verified": true,
+    "elapsed_ms": 0.06950000170036219,
+    "arithmetic_ms": 0.0018,
+    "metrics": {
+      "operations": 7,
+      "counts": {
+        "mod": 4,
+        "isqrt": 1,
+        "add": 2
+      },
+      "estimated_peak_bytes": 2,
+      "trace_overhead_ms": 0.0179
+    },
+    "trace": [
+      {
+        "op_id": 1,
+        "algorithm": "trial",
+        "op": "mod",
+        "a_bits": 8,
+        "b_bits": 2,
+        "result_bits": 1,
+        "duration_ns": 400,
+        "elapsed_ms": 0.0237000008483883,
+        "a": "203",
+        "b": "2",
+        "result": "1",
+        "modulus": "2"
+      },
+      {
+        "op_id": 2,
+        "algorithm": "trial",
+        "op": "isqrt",
+        "a_bits": 8,
+        "b_bits": 0,
+        "result_bits": 4,
+        "duration_ns": 400,
+        "elapsed_ms": 0.0292000008483883,
+        "a": "203",
+        "b": "",
+        "result": "14"
+      },
+      {
+        "op_id": 3,
+        "algorithm": "trial",
+        "op": "mod",
+        "a_bits": 8,
+        "b_bits": 2,
+        "result_bits": 2,
+        "duration_ns": 300,
+        "elapsed_ms": 0.0329000008483883,
+        "a": "203",
+        "b": "3",
+        "result": "2",
+        "modulus": "3"
+      },
+      {
+        "op_id": 4,
+        "algorithm": "trial",
+        "op": "add",
+        "a_bits": 2,
+        "b_bits": 2,
+        "result_bits": 3,
+        "duration_ns": 200,
+        "elapsed_ms": 0.0408000008483883,
+        "a": "3",
+        "b": "2",
+        "result": "5"
+      },
+      {
+        "op_id": 5,
+        "algorithm": "trial",
+        "op": "mod",
+        "a_bits": 8,
+        "b_bits": 3,
+        "result_bits": 2,
+        "duration_ns": 200,
+        "elapsed_ms": 0.044300000848388296,
+        "a": "203",
+        "b": "5",
+        "result": "3",
+        "modulus": "5"
+      },
+      {
+        "op_id": 6,
+        "algorithm": "trial",
+        "op": "add",
+        "a_bits": 3,
+        "b_bits": 2,
+        "result_bits": 3,
+        "duration_ns": 200,
+        "elapsed_ms": 0.0503000008483883,
+        "a": "5",
+        "b": "2",
+        "result": "7"
+      },
+      {
+        "op_id": 7,
+        "algorithm": "trial",
+        "op": "mod",
+        "a_bits": 8,
+        "b_bits": 3,
+        "result_bits": 0,
+        "duration_ns": 100,
+        "elapsed_ms": 0.0528000008483883,
+        "a": "203",
+        "b": "7",
+        "result": "0",
+        "modulus": "7"
+      }
+    ],
+    "events": [
+      {
+        "kind": "trial_step",
+        "sequence": 1,
+        "op_id": 3,
+        "elapsed_ms": 0.0364000008483883,
+        "divisor": "3",
+        "remainder": "2",
+        "iteration": 1,
+        "algorithm": "trial"
+      },
+      {
+        "kind": "trial_step",
+        "sequence": 2,
+        "op_id": 5,
+        "elapsed_ms": 0.0473000008483883,
+        "divisor": "5",
+        "remainder": "3",
+        "iteration": 2,
+        "algorithm": "trial"
+      },
+      {
+        "kind": "trial_step",
+        "sequence": 3,
+        "op_id": 7,
+        "elapsed_ms": 0.0568000008483883,
+        "divisor": "7",
+        "remainder": "0",
+        "iteration": 3,
+        "algorithm": "trial"
+      },
+      {
+        "kind": "factor",
+        "sequence": 4,
+        "op_id": 7,
+        "elapsed_ms": 0.0601000008483883,
+        "factor": "7",
+        "cofactor": "29",
+        "algorithm": "trial"
+      }
+    ],
+    "attempts": [
+      {
+        "algorithm": "trial",
+        "status": "factored",
+        "elapsed_ms": 0.044299998990027234,
+        "operations": 7,
+        "time_budget": 2.9999960999994073,
+        "operation_budget": 50000,
+        "seed": 42,
+        "stop_reason": null,
+        "omitted_events": 0
+      }
+    ],
+    "trace_truncated": false,
+    "trace_dropped": 0,
+    "trace_mode": "sampled",
+    "seed": 42,
+    "backend": "python-int",
+    "params": {
+      "B1": 30,
+      "brent": true,
+      "curves": 12
+    },
+    "time_limit": 3,
+    "max_ops": 50000,
+    "notes": [
+      "运算数统计代理调用；模幂内部的乘法不拆分计数。",
+      "内存为运算数位宽估算，非进程峰值内存。",
+      "素性预检不计入代理运算，但计入墙钟时间。",
+      "分解输出为两个约数，可能仍为合数；素性字段使用 Miller–Rabin 检验。"
+    ]
+  },
+  {
+    "n": "221",
+    "bits": 8,
+    "algorithm": "trial",
+    "status": "factored",
+    "factors": [
+      "13",
+      "17"
+    ],
+    "factor_primality": [
+      true,
+      true
+    ],
+    "verified": true,
+    "elapsed_ms": 0.08549999984097667,
+    "arithmetic_ms": 0.003,
+    "metrics": {
+      "operations": 13,
+      "counts": {
+        "mod": 7,
+        "isqrt": 1,
+        "add": 5
+      },
+      "estimated_peak_bytes": 2,
+      "trace_overhead_ms": 0.028
+    },
+    "trace": [
+      {
+        "op_id": 1,
+        "algorithm": "trial",
+        "op": "mod",
+        "a_bits": 8,
+        "b_bits": 2,
+        "result_bits": 1,
+        "duration_ns": 400,
+        "elapsed_ms": 0.023399999494757504,
+        "a": "221",
+        "b": "2",
+        "result": "1",
+        "modulus": "2"
+      },
+      {
+        "op_id": 2,
+        "algorithm": "trial",
+        "op": "isqrt",
+        "a_bits": 8,
+        "b_bits": 0,
+        "result_bits": 4,
+        "duration_ns": 300,
+        "elapsed_ms": 0.028999999494757504,
+        "a": "221",
+        "b": "",
+        "result": "14"
+      },
+      {
+        "op_id": 3,
+        "algorithm": "trial",
+        "op": "mod",
+        "a_bits": 8,
+        "b_bits": 2,
+        "result_bits": 2,
+        "duration_ns": 200,
+        "elapsed_ms": 0.032699999494757506,
+        "a": "221",
+        "b": "3",
+        "result": "2",
+        "modulus": "3"
+      },
+      {
+        "op_id": 4,
+        "algorithm": "trial",
+        "op": "add",
+        "a_bits": 2,
+        "b_bits": 2,
+        "result_bits": 3,
+        "duration_ns": 300,
+        "elapsed_ms": 0.0397999994947575,
+        "a": "3",
+        "b": "2",
+        "result": "5"
+      },
+      {
+        "op_id": 5,
+        "algorithm": "trial",
+        "op": "mod",
+        "a_bits": 8,
+        "b_bits": 3,
+        "result_bits": 1,
+        "duration_ns": 200,
+        "elapsed_ms": 0.0430999994947575,
+        "a": "221",
+        "b": "5",
+        "result": "1",
+        "modulus": "5"
+      },
+      {
+        "op_id": 6,
+        "algorithm": "trial",
+        "op": "add",
+        "a_bits": 3,
+        "b_bits": 2,
+        "result_bits": 3,
+        "duration_ns": 200,
+        "elapsed_ms": 0.047899999494757504,
+        "a": "5",
+        "b": "2",
+        "result": "7"
+      },
+      {
+        "op_id": 7,
+        "algorithm": "trial",
+        "op": "mod",
+        "a_bits": 8,
+        "b_bits": 3,
+        "result_bits": 3,
+        "duration_ns": 300,
+        "elapsed_ms": 0.05069999949475751,
+        "a": "221",
+        "b": "7",
+        "result": "4",
+        "modulus": "7"
+      },
+      {
+        "op_id": 8,
+        "algorithm": "trial",
+        "op": "add",
+        "a_bits": 3,
+        "b_bits": 2,
+        "result_bits": 4,
+        "duration_ns": 200,
+        "elapsed_ms": 0.0550999994947575,
+        "a": "7",
+        "b": "2",
+        "result": "9"
+      },
+      {
+        "op_id": 9,
+        "algorithm": "trial",
+        "op": "mod",
+        "a_bits": 8,
+        "b_bits": 4,
+        "result_bits": 3,
+        "duration_ns": 300,
+        "elapsed_ms": 0.057399999494757506,
+        "a": "221",
+        "b": "9",
+        "result": "5",
+        "modulus": "9"
+      },
+      {
+        "op_id": 10,
+        "algorithm": "trial",
+        "op": "add",
+        "a_bits": 4,
+        "b_bits": 2,
+        "result_bits": 4,
+        "duration_ns": 100,
+        "elapsed_ms": 0.0615999994947575,
+        "a": "9",
+        "b": "2",
+        "result": "11"
+      },
+      {
+        "op_id": 11,
+        "algorithm": "trial",
+        "op": "mod",
+        "a_bits": 8,
+        "b_bits": 4,
+        "result_bits": 1,
+        "duration_ns": 200,
+        "elapsed_ms": 0.0638999994947575,
+        "a": "221",
+        "b": "11",
+        "result": "1",
+        "modulus": "11"
+      },
+      {
+        "op_id": 12,
+        "algorithm": "trial",
+        "op": "add",
+        "a_bits": 4,
+        "b_bits": 2,
+        "result_bits": 4,
+        "duration_ns": 200,
+        "elapsed_ms": 0.06829999949475751,
+        "a": "11",
+        "b": "2",
+        "result": "13"
+      },
+      {
+        "op_id": 13,
+        "algorithm": "trial",
+        "op": "mod",
+        "a_bits": 8,
+        "b_bits": 4,
+        "result_bits": 0,
+        "duration_ns": 100,
+        "elapsed_ms": 0.07059999949475751,
+        "a": "221",
+        "b": "13",
+        "result": "0",
+        "modulus": "13"
+      }
+    ],
+    "events": [
+      {
+        "kind": "trial_step",
+        "sequence": 1,
+        "op_id": 3,
+        "elapsed_ms": 0.035599999494757506,
+        "divisor": "3",
+        "remainder": "2",
+        "iteration": 1,
+        "algorithm": "trial"
+      },
+      {
+        "kind": "trial_step",
+        "sequence": 2,
+        "op_id": 5,
+        "elapsed_ms": 0.045299999494757506,
+        "divisor": "5",
+        "remainder": "1",
+        "iteration": 2,
+        "algorithm": "trial"
+      },
+      {
+        "kind": "trial_step",
+        "sequence": 3,
+        "op_id": 7,
+        "elapsed_ms": 0.0526999994947575,
+        "divisor": "7",
+        "remainder": "4",
+        "iteration": 3,
+        "algorithm": "trial"
+      },
+      {
+        "kind": "trial_step",
+        "sequence": 4,
+        "op_id": 9,
+        "elapsed_ms": 0.0593999994947575,
+        "divisor": "9",
+        "remainder": "5",
+        "iteration": 4,
+        "algorithm": "trial"
+      },
+      {
+        "kind": "trial_step",
+        "sequence": 5,
+        "op_id": 11,
+        "elapsed_ms": 0.0659999994947575,
+        "divisor": "11",
+        "remainder": "1",
+        "iteration": 5,
+        "algorithm": "trial"
+      },
+      {
+        "kind": "trial_step",
+        "sequence": 6,
+        "op_id": 13,
+        "elapsed_ms": 0.0726999994947575,
+        "divisor": "13",
+        "remainder": "0",
+        "iteration": 6,
+        "algorithm": "trial"
+      },
+      {
+        "kind": "factor",
+        "sequence": 7,
+        "op_id": 13,
+        "elapsed_ms": 0.0755999994947575,
+        "factor": "13",
+        "cofactor": "17",
+        "algorithm": "trial"
+      }
+    ],
+    "attempts": [
+      {
+        "algorithm": "trial",
+        "status": "factored",
+        "elapsed_ms": 0.0594000011915341,
+        "operations": 13,
+        "time_budget": 2.99999630000093,
+        "operation_budget": 50000,
+        "seed": 42,
+        "stop_reason": null,
+        "omitted_events": 0
+      }
+    ],
+    "trace_truncated": false,
+    "trace_dropped": 0,
+    "trace_mode": "sampled",
+    "seed": 42,
+    "backend": "python-int",
+    "params": {
+      "B1": 30,
+      "brent": true,
+      "curves": 12
+    },
+    "time_limit": 3,
+    "max_ops": 50000,
+    "notes": [
+      "运算数统计代理调用；模幂内部的乘法不拆分计数。",
+      "内存为运算数位宽估算，非进程峰值内存。",
+      "素性预检不计入代理运算，但计入墙钟时间。",
+      "分解输出为两个约数，可能仍为合数；素性字段使用 Miller–Rabin 检验。"
+    ]
+  }
+]
