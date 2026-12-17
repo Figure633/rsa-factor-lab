@@ -1,5 +1,11 @@
 # 交付验收记录
 
+## 2.2 版验收
+
+2026 年 12 月 17 日。本版采用连续讲解，单步切换直接显示当前算式、判断依据和下一步动作。60 项自动化测试全部通过，详见 [运行记录](test_results.txt)。
+
+Chrome 完整版与 Edge 离线回放均验证了七种方法、两种调度、单步和四次实验对照。另检查了投影、暂停与重播、历史记录、运算定位、导出和手机布局。对 30021 设置 3 秒、100 次运算上限，费马法耗尽预算，试除法在第 3 次调用后得到 3 × 10007。
+
 ## 2.1 版验收
 
 新增动画操作数核对和大整数精度测试，当前版本测试记录见 [test_results.txt](test_results.txt)。回放动画检查覆盖暂停、重播、倍速、投影与窄屏布局，并在离线实测记录的全部讲解步骤上检查关键帧绘制。
@@ -8,9 +14,9 @@
 
 Windows，Python 3.14.0，python-int 后端。运行 `python -m unittest discover -s tests -v`，58 项测试通过，全量记录见 [test_results.txt](test_results.txt)。本轮未重测 GMP 后端。
 
-- Chrome 浏览器使用 1366 × 768 窗口测试七种算法和两种调度、伪代码、回退、自动播放、选择速度、按键、投影、随堂题、运算链接、下载、历史重开，以及素数、偶数、超预算和超出 JavaScript 安全整数范围的输入。390 × 844 窗口核查了移动布局。
-- Edge 离线环境直接打开单文件回放，验证七种算法和两种调度、提问、对照表行回放和事件导出。
-- [单步演示](screenshots/07-lesson.png)、[投影](screenshots/08-project.png)、[公约数判断](screenshots/09-gcd.png)、[奇偶消元](screenshots/10-parity.png)、[同位宽对照](screenshots/11-pair.png)、[手机布局](screenshots/12-phone.png)、[随堂提问](screenshots/13-quiz.png)、[展开复核](screenshots/14-proof.png) 均来自新版页面。01 至 06 为原版截图。
+- Chrome 浏览器使用 1366 × 768 窗口测试七种算法和两种调度、伪代码、回退、自动播放、选择速度、按键、投影、运算链接、下载、历史重开，以及素数、偶数、超预算和超出 JavaScript 安全整数范围的输入。390 × 844 窗口核查了移动布局。
+- Edge 离线环境直接打开单文件回放，验证七种算法和两种调度、对照表行回放和事件导出。
+- [单步演示](screenshots/07-lesson.png)、[投影](screenshots/08-project.png)、[公约数判断](screenshots/09-gcd.png)、[奇偶消元](screenshots/10-parity.png)、[同位宽对照](screenshots/11-pair.png)、[手机布局](screenshots/12-phone.png)、[分解验算](screenshots/13-factor.png)、[展开复核](screenshots/14-proof.png) 均来自新版页面。01 至 06 为原版截图。
 
 ## 1.0 历史验收
 

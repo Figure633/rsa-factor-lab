@@ -50,13 +50,13 @@
           <div class="lesson-info"><span id="lesson-meta"></span><button id="source" class="text-button">查看原始记录 ↗</button></div>
           <div id="blackboard" hidden>
             <article class="explanation">
-              <div class="step-head"><strong id="stage-count"></strong><span id="stage-name"></span><button id="predict" hidden>随堂提问</button></div>
+              <div class="step-head"><strong id="stage-count"></strong><span id="stage-name"></span></div>
               <h2 id="stage-title"></h2>
               <div id="equation"></div>
               <div id="diagram"><canvas width="1280" height="496" id="scene" role="img" aria-label="算法动画"></canvas>
                 <button id="repeat-scene" aria-label="重播本步动画" title="重播本步动画（R）">↻</button>
               </div>
-              <div id="quiz" hidden></div><p id="reason"></p><details id="derivation" hidden><summary>展开计算依据</summary><div></div></details>
+              <p id="reason"></p><details id="derivation" hidden><summary>展开计算依据</summary><div></div></details>
               <div id="decision"></div>
             </article>
             <article class="pseudo">
@@ -81,7 +81,7 @@
         <div id="compare-panel" hidden>
           <article class="pair-question">
             <div class="eyebrow">8 BIT　 /　 对照实验</div>
-            <h2>同为 8 位，哪个数更容易分解？</h2>
+            <h2>同为 8 位，比较候选检查次数</h2>
             <p>用 203 和 221 分别跑两种方法。固定种子、追踪方式和预算，比较同一种方法的检查次数。</p>
             <button class="button button-primary" id="run-pair">运行四次实验 →</button>
           </article>

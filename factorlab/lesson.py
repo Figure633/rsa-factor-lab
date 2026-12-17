@@ -212,19 +212,6 @@ def explain(result):
         methods[alg] = dict(name="输入预检", principle="先判断是否需要分解。", code=["检查输入与素性"])
         add(1, END.get(result["status"], "没有运算记录"), f"n = {n}",
             ("通过素性预检，未进入分解循环。" + ("当前位宽采用概率测试。" if n >= 2**64 else "当前位宽采用确定性基集合。")) if result["status"] == "prime" else "任务在主循环前停止。", "结束")
-    for i, frame in enumerate(frames[:-1]):
-        nxt = frames[i+1]
-        if frame.get("op_id") != nxt.get("op_id") or frame["algorithm"] != nxt["algorithm"]:
-            continue
-        if frame.get("kind") == "fermat_step" and frame["line"] == 2 and i+2 < len(frames):
-            hit = frames[i+2]["line"] == 4
-            frame["quiz"] = dict(ask="这个差值能写成整数的平方吗？", options=["能，展开平方差", "不能，继续找"],
-                                 correct=0 if hit else 1, tip=nxt["math"]+"。"+nxt["why"])
-        if frame.get("kind") == "rho_step" and frame["line"] == 3 and nxt["line"] in (4,5,6):
-            frame["quiz"] = dict(ask="这个最大公约数意味着什么？", options=["继续迭代", "等于整个模数", "找到因子"],
-                                 correct=nxt["line"]-4, tip=nxt["why"])
-        if frame.get("kind") == "trial_step" and frame["line"] == 2:
-            frame["quiz"] = dict(ask="这个候选数是因子吗？", options=["能整除", "有余数"], correct=int(nxt["line"]==4), tip=nxt["why"])
     return dict(frames=frames, methods=methods, n=str(n), algorithm=result["algorithm"],
                 seed=result["seed"], status=result["status"], params=result["params"])
 

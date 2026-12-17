@@ -117,14 +117,7 @@ body.projecting main{max-width:1520px}
 
 .numberline b{white-space:nowrap}
 .pair-question button:hover{color:#fff;background:#137d70}
-#predict,#quiz button{background:#fff8e9;border:1px solid #e4cc98;color:#8a4c10;font-weight:550;border-radius:6px;padding:4px 10px;font-size:14px}
-#predict{margin-left:auto}
-#quiz{margin:12px 0}
-#quiz button{margin:7px 7px 3px 0;padding:7px 12px}
-#quiz span{display:block;font-size:15px;line-height:1.5}
-#quiz button.wrong{background:#ffe2d5;color:#983b1a}
-#quiz button.correct{background:#d4f6df;color:#165740;opacity:1}
-@media(max-width:700px){.transport{position:sticky;bottom:0;z-index:4;gap:4px}.transport button,.transport select{padding:4px 5px;font-size:12px}#predict{font-size:12px;white-space:nowrap}.explanation .step-head{gap:7px;font-size:13px}#stage-count{white-space:nowrap;font-size:12px}}
+@media(max-width:700px){.transport{position:sticky;bottom:0;z-index:4;gap:4px}.transport button,.transport select{padding:4px 5px;font-size:12px}.explanation .step-head{gap:7px;font-size:13px}#stage-count{white-space:nowrap;font-size:12px}}
 @media(min-width:941px) and (max-height:730px){.projecting #blackboard article{padding:15px 24px}.projecting #lines{margin:10px -12px;font-size:16px}.projecting #lines li{padding:4px 12px}.projecting .lesson-heading{margin-bottom:10px}.projecting .lesson-info{padding:8px 2px}.projecting #stage-title{margin:12px 0 6px}.projecting #reason{margin:10px 0}.projecting #idea{font-size:15px}}
 
 #derivation{margin:0 0 13px;color:var(--green);font-size:15px}
@@ -169,7 +162,7 @@ body.projecting main{max-width:1520px}
  #repeat-scene{padding:2px;font-size:14px}
 }
 .cinema{background:#081f30;color:white}
-.cinema .sidebar,.cinema .topbar,.cinema .footer,.cinema .offline-header,.cinema #learn-form,.cinema .lesson-heading,.cinema .lesson-info,.cinema #blackboard .pseudo,.cinema .lesson-foot,.cinema #ledger,.cinema #idea,.cinema #derivation,.cinema #decision,.cinema #predict,.cinema #lesson-message{display:none!important}
+.cinema .sidebar,.cinema .topbar,.cinema .footer,.cinema .offline-header,.cinema #learn-form,.cinema .lesson-heading,.cinema .lesson-info,.cinema #blackboard .pseudo,.cinema .lesson-foot,.cinema #ledger,.cinema #idea,.cinema #derivation,.cinema #decision,.cinema #lesson-message{display:none!important}
 .cinema .main-shell{width:100%;margin:0}
 body.cinema:has(#page-learn.active) main{padding:0 18px;max-width:min(1580px,154vh);margin:auto}
 body.cinema #blackboard{display:block;min-height:0;box-shadow:none;background:none;color:white;overflow:visible}

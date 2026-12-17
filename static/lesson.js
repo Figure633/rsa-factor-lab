@@ -158,9 +158,6 @@ function createClassroom({$, esc, api, post, switchPage, openSource, archive = n
     $('derivation').hidden=!f.proof;
     $('derivation').querySelector('div').textContent=(f.proof || []).join('\n');
     $('decision').textContent = '→　' + f.action;
-    $('predict').hidden = !f.quiz;
-    $('quiz').hidden = true;
-    $('reason').hidden = $('decision').hidden = false;
     $('idea').textContent = method.principle;
     $('link-op').textContent = f.op_id ? '关联运算 #' + f.op_id : '流程说明';
     $('lines').innerHTML = method.code.map((line,i) => '<li class="'+(i+1===f.line?'here':'')+'">'+esc(line)+'</li>').join('');
@@ -216,25 +213,6 @@ function createClassroom({$, esc, api, post, switchPage, openSource, archive = n
   $('pair-out').onclick = e => {
     if (e.target.dataset.replay) fromJob(e.target.dataset.replay);
     if (e.target.id==='pair-export') save('FactorLab-203-221.json',pair);
-  };
-  $('predict').onclick = () => {
-    stop();
-    const f=frames()[cursor];
-    paint(1);
-    $('reason').hidden = $('decision').hidden = $('predict').hidden = true;
-    $('quiz').hidden = false;
-    $('quiz').innerHTML = '<b>'+esc(f.quiz.ask)+'</b><div>'+f.quiz.options.map((t,i)=>'<button data-index="'+i+'">'+esc(t)+'</button>').join('')+'</div><span></span>';
-  };
-  $('quiz').onclick = e => {
-    if(!e.target.matches('button')) return;
-    const f=frames()[cursor];
-    const correct=Number(e.target.dataset.index)===f.quiz.correct;
-    $('quiz').querySelector('span').textContent=correct?'答对了。'+f.quiz.tip:'再想一下。'+f.quiz.tip;
-    e.target.className=correct?'correct':'wrong';
-    if(correct) {
-      $('quiz').querySelectorAll('button').forEach(b=>b.disabled=true);
-      $('decision').hidden=false;
-    }
   };
   $('walk').onclick = () => tab(false);
   $('compare').onclick = () => tab(true);

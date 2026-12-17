@@ -57,12 +57,12 @@ test_validated_product_and_metrics (test_runner.RunnerTests.test_validated_produ
 test_info_generation_and_audit (test_server.ServiceTests.test_info_generation_and_audit) ... ok
 test_queued_cancel_is_immediate_and_persisted (test_server.ServiceTests.test_queued_cancel_is_immediate_and_persisted) ... ok
 test_round_trip_export_and_persistence (test_server.ServiceTests.test_round_trip_export_and_persistence) ... ok
-test_validation_and_static_paths (test_server.ServiceTests.test_validation_and_static_paths) ... 127.0.0.1 - - [15/Dec/2026 12:53:18] "POST /api/jobs HTTP/1.1" 400 -
-127.0.0.1 - - [15/Dec/2026 12:53:18] "POST /api/generate HTTP/1.1" 400 -
-127.0.0.1 - - [15/Dec/2026 12:53:18] "GET /../server.py HTTP/1.1" 404 -
+test_validation_and_static_paths (test_server.ServiceTests.test_validation_and_static_paths) ... 127.0.0.1 - - [17/Dec/2026 15:58:30] "POST /api/jobs HTTP/1.1" 400 -
+127.0.0.1 - - [17/Dec/2026 15:58:30] "POST /api/generate HTTP/1.1" 400 -
+127.0.0.1 - - [17/Dec/2026 15:58:30] "GET /../server.py HTTP/1.1" 404 -
 ok
 
 ----------------------------------------------------------------------
-Ran 60 tests in 1.630s
+Ran 60 tests in 1.527s
 
 OK

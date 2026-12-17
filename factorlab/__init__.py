@@ -1,3 +1,3 @@
 """RSA factorization laboratory: offline, reproducible teaching experiments."""
 
-__version__ = "2.1.0"
+__version__ = "2.2.0"

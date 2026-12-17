@@ -55,8 +55,10 @@ class LessonTests(unittest.TestCase):
             for n, counts in zip((203,221),expected):
                 r, rows = self.run_example(method,n)
                 self.assertEqual((sum(f["line"]==2 for f in rows),r["metrics"]["operations"]),counts)
-                quizzes = [f['quiz']['correct'] for f in rows if 'quiz' in f]
-                self.assertEqual(quizzes,[1]*(counts[0]-1)+[0])
+                advance, hit = (5, 4) if method == 'fermat' else (4, 3)
+                decisions = [f["line"] for f in rows if f["line"] in (advance, hit)]
+                self.assertEqual(decisions, [advance] * (counts[0] - 1) + [hit])
+                self.assertTrue(r["verified"])
 
     def test_fermat_reconstruction(self):
         r, rows = self.run_example("fermat",203)
